@@ -1,0 +1,35 @@
+name: varnir
+description: >-
+  The Varnir SDK for Dart and Flutter - identities, balances, payments and
+  policy-scoped keys on Varnir's Activeledger backend.
+version: 0.10.0
+homepage: https://varnir.site
+documentation: https://docs.varnir.site/sdk
+repository: https://github.com/Varnir/sdk-dart
+# Not on pub.dev yet - see README "Install".
+publish_to: none
+
+environment:
+  # The floor is upstream's: package:activeledger needs 3.10.
+  sdk: ^3.10.0
+
+dependencies:
+  # Activeledger's own Dart SDK does the signing, key handling, phrase
+  # recovery and canonical JSON. Exact pin: the golden vectors are re-gated on
+  # every upstream bump, so the version cannot move under them.
+  activeledger: 1.0.0
+  # SHA-256 for the identity hash and HMAC-SHA256 for webhook verification.
+  # Calling a hash function is not implementing cryptography; this is the Dart
+  # team's own package.
+  crypto: ^3.0.3
+  # Keccak-256 for the EIP-55 address checksum that send() verifies. A hash,
+  # not signing; pure Dart (works on the web), already in the tree through
+  # activeledger.
+  pointycastle: ^4.0.0
+  # HTTP. Injectable (VarnirClientOptions.httpClient), which is how the tests
+  # replace the socket and nothing else.
+  http: ^1.5.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

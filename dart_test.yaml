@@ -1,0 +1,7 @@
+# Test files run one at a time. node_read_hardening_test.dart's memory
+# budget compares the PROCESS's peak RSS (ProcessInfo.maxRss) against the RSS
+# before its read; with test files running concurrently in the same process,
+# other files' allocations raise that peak and the check fails at random
+# (seen at 159-189 MB against its 150 MB budget). Serial, it measures only
+# its own read. The whole suite takes about 36 s this way.
+concurrency: 1
